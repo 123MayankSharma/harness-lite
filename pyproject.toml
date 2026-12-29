@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "harness-lite"
+version = "0.2.0"
+description = "Event-driven, checkpoint-resumable terminal coding agent harness"
+readme = "handoff.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "aiosqlite>=0.20",
+    "anyio>=4.3",
+    "httpx>=0.27",
+    "textual>=0.80",
+    "rich>=13.7",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+redis = ["redis>=5.0"]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[project.scripts]
+harness-lite = "harness_lite.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/harness_lite"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
